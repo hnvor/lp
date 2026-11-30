@@ -16,6 +16,7 @@ html{scroll-behavior:smooth}
 body{margin:0;font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
 .wrap{max-width:980px;margin:0 auto;padding:0 20px}
 header.top{padding:18px 0;font-weight:700;letter-spacing:.2px;color:var(--soft);font-size:16px}
+header.top:has(.wrap:empty){display:none}
 section.hero{padding:28px 20px 44px;display:grid;gap:28px;align-items:center}
 .hero.has-img{grid-template-columns:1.15fr .85fr}
 .hero h1{font-size:clamp(32px,5.4vw,54px);line-height:1.08;margin:0 0 16px;letter-spacing:-.5px}
@@ -66,14 +67,17 @@ details.privacy{margin:14px auto 0;max-width:640px;text-align:left}details.priva
 #cookie{position:fixed;left:12px;right:12px;bottom:12px;max-width:560px;margin:0 auto;background:var(--ink);color:#fff;border-radius:16px;padding:16px 18px;font-size:15px;display:none;gap:12px;align-items:center;z-index:9}
 #cookie button{background:#fff;color:var(--ink);border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer}
 #cookie button.no{background:transparent;color:#fff;border:1px solid #fff6}
-@media (max-width:760px){.hero.has-img{grid-template-columns:1fr}section.hero{padding-top:8px}#lead .box{padding:22px 18px}.sticky{display:block}footer.bottom{padding-bottom:110px}}
+.trust{font-size:15px;line-height:1.4;color:var(--ink);margin:2px 0 14px;text-align:center}.consent-note a{color:inherit}
+.consent-note{font-size:13px;line-height:1.4;color:var(--soft);text-align:center;margin:10px 0 0}
+@media (max-width:760px){.hero.has-img{grid-template-columns:1fr}section.hero{padding-top:8px}#lead .box{padding:22px 18px}.sticky{display:block}footer.bottom{padding-bottom:110px}
+ #cookie{top:8px;bottom:auto;left:8px;right:8px;padding:8px 10px 8px 14px;font-size:14px;border-radius:12px}#cookie button{padding:7px 13px}}/* телефон: плашка сверху, не на кнопке формы (30.11: закрывала кнопку на cit/tm) */
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap"></div></header>
 <main>
 <section class="wrap hero tight"><div><h1>Безкоштовно перевіримо за 24 години, чи маєте ви право на громадянство Румунії</h1><p class="sub">Якщо ваші батьки, дідусі чи прадіди жили до 1940 року на Північній Буковині, у Герці чи в Бессарабії.</p></div></section>
-<section id="lead" class="wrap first"><div class="box"><p class="lead-sub">30 секунд · відповідь протягом 24 годин</p><form id="lf"><div class="f"><label for="f_contact">Ваш Telegram, Viber або телефон</label><input type="text" name="contact" id="f_contact" required></div><div class="f"><label for="f_region">Де жили ваші предки до 1940 року</label><select name="region" id="f_region" required><option value="" disabled selected></option><option>Північна Буковина</option><option>Герца</option><option>Бессарабія</option><option>Не знаю</option></select></div><input class="hp" name="website" tabindex="-1" autocomplete="off"><label class="consent"><input type="checkbox" name="consent" value="yes" required><span>Погоджуюсь на обробку моїх даних лише для відповіді на цю заявку</span></label><button class="btn" type="submit">Перевірити безкоштовно</button><div class="err" id="err">Не надіслалось. Спробуйте ще раз.</div></form><div class="ok" id="ok"><div class="big">✓</div><h2>Дякуємо!</h2><p>Відповімо протягом 24 годин.</p></div></div></section>
+<section id="lead" class="wrap first"><div class="box"><p class="lead-sub">30 секунд · відповідь протягом 24 годин</p><form id="lf"><div class="f"><label for="f_contact">Ваш Telegram, Viber або телефон</label><input type="text" name="contact" id="f_contact" required></div><div class="f"><label for="f_region">Де жили ваші предки до 1940 року</label><select name="region" id="f_region" required><option value="" disabled selected>Оберіть зі списку</option><option>Північна Буковина</option><option>Герца</option><option>Бессарабія</option><option>Не знаю</option></select></div><input class="hp" name="website" tabindex="-1" autocomplete="off"><p class="trust">Відповідаємо українською з Тимішоари. Перевірка безкоштовна і ні до чого не зобов’язує.</p><button class="btn" type="submit">Перевірити безкоштовно</button><input type="hidden" name="consent" value="yes"><p class="consent-note">Надсилаючи, ви погоджуєтесь, що контакт використаємо лише для відповіді. <a href="#privacy" onclick="document.getElementById(&quot;privacy&quot;).open=true">Політика конфіденційності</a></p><div class="err" id="err">Не надіслалось. Спробуйте ще раз.</div></form><div class="ok" id="ok"><div class="big">✓</div><h2>Дякуємо!</h2><p>Відповімо протягом 24 годин.</p></div></div></section>
 <section class="wrap"><h2>Як це працює</h2><div class="steps"><div class="card"><div><h3>Залиште контакт</h3><p>Контакт і де жили предки — 30 секунд.</p></div></div><div class="card"><div><h3>Відповідь за 24 години</h3><p>Протягом 24 годин напишемо в Telegram, Viber або подзвонимо: уточнимо, хто з предків і які є документи, скажемо, чи збігається ваша історія з умовами закону, яких документів бракує і що з іспитом з румунської мови.</p></div></div><div class="card"><div><h3>Досьє під ключ</h3><p>Якщо умови збігаються — зберемо досьє під ключ: архівні запити, переклади в присяжного перекладача, покрокова інструкція до анкети, запис на подачу.</p></div></div></div></section>
 <section class="wrap"><h2>Скільки коштує</h2><div class="grid"><div class="card"><div class=ic>✅</div><div><h3>Звірка з умовами — безкоштовно</h3><p></p></div></div><div class="card"><div class=ic>📁</div><div><h3>Досьє під ключ — від 390 €</h3><p>Архівні збори, переклад і нотаріус — за фактом; суму називаємо наперед.</p></div></div></div></section>
 <section class="wrap"><h2>Хто може мати право</h2><div class="card list"><p>Стаття 11 Закону Румунії № 21/1991: ви, ваші батьки, бабусі й дідусі чи прадіди народилися або жили на землях, що до 1940 року належали Румунії:</p><ul><li><b>Північна Буковина</b> Чернівці, Хотин, Сторожинець, Глибока, Кіцмань</li><li><b>Герца</b> </li><li><b>Бессарабія</b> Ізмаїл, Болград, Кілія, Білгород-Дністровський та інші</li></ul></div></section>
@@ -84,7 +88,7 @@ details.privacy{margin:14px auto 0;max-width:640px;text-align:left}details.priva
 <div id="cookie" role="dialog"><span style="flex:1">Ми рахуємо заходи для реклами. Можна?</span><button class="no" type="button">Ні</button><button class="yes" type="button">Так</button></div>
 <script>
 (function(){
-var C={"slug": "cit", "title": "Досьє на громадянство Румунії за корінням — від 390 €", "counter_ns": "mg-lp", "sources": ["meta", "google", "fb", "ig"], "contents": ["a1", "a2", "a3"], "pixels": {"meta": "1122225097241864", "gtag": "", "tiktok": ""}, "form": {"mode": "form", "endpoint": "https://script.google.com/macros/s/AKfycbw_jhWbh1yV0qmvTXosZ9qsHhQK1MPWbzp5ganbXv2KmNQ6idi6IoTSMDVjgwUOfz-9/exec", "fallback": {}}};
+var C={"slug": "cit", "title": "Досьє на громадянство Румунії за корінням — від 390 €", "counter_ns": "mg-lp", "sources": ["meta", "google", "fb", "ig"], "contents": ["a1", "a2", "a3"], "pixels": {"meta": "1122225097241864", "gtag": "", "tiktok": ""}, "price_title": "Скільки коштує", "form": {"mode": "form", "endpoint": "https://script.google.com/macros/s/AKfycbw_jhWbh1yV0qmvTXosZ9qsHhQK1MPWbzp5ganbXv2KmNQ6idi6IoTSMDVjgwUOfz-9/exec", "fallback": {}}};
 var NS=C.counter_ns||"mg-lp", SLUG=C.slug, API="https://abacus.jasoncameron.dev/hit/"+NS+"/";
 var q=new URLSearchParams(location.search);
 var TEST=q.has("test")||q.has("nomark")||location.protocol==="file:"||/^(localhost|127\.)/.test(location.hostname);
@@ -97,6 +101,13 @@ function once(name,fn){ try{var k="mglp_"+SLUG+"_"+name; if(localStorage.getItem
 // посетитель: раз на браузер в сутки
 (function(){ var k="mglp_"+SLUG+"_v", d=new Date().toISOString().slice(0,10); try{ if(localStorage.getItem(k)===d) return; localStorage.setItem(k,d);}catch(e){} hit("v"); hit("v_"+src); if(cnt) hit("v_c_"+cnt); })();
 
+// события «трафик или страница» (Изобретатель 30.11), раз на браузер: f — тронули форму, cky/ckn — плашка, t20 — 20 с на виду, p — блок цены на экране
+function ev(k){ once(k,function(){ hit(k); if(cnt) hit(k+"_c_"+cnt); }); }
+(function(){ var s=0, t=setInterval(function(){ if(document.visibilityState==="visible" && ++s>=20){ clearInterval(t); ev("t20"); } },1000); })();
+document.addEventListener("focusin",function(x){ if(x.target.closest && x.target.closest("#lf")) ev("f"); });
+if(C.price_title && window.IntersectionObserver){ document.querySelectorAll("section h2").forEach(function(h){
+  if(h.textContent.trim()===C.price_title){ var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ ev("p"); io.disconnect(); } }); io.observe(h.parentNode); } }); }
+
 // пиксели рекламных кабинетов — только после согласия (ЕС)
 var P=C.pixels||{}, hasPix=P.meta||P.gtag||P.tiktok;
 function loadPixels(){
@@ -108,8 +119,10 @@ function pixLead(){ try{ if(window.fbq)fbq("track","Lead"); if(window.gtag)gtag(
 var ck=document.getElementById("cookie"), CK="mglp_cookie";
 if(hasPix){ var v=null; try{v=localStorage.getItem(CK);}catch(e){}
   if(v==="yes") loadPixels(); else if(v!=="no"){ ck.style.display="flex";
-    ck.querySelector(".yes").onclick=function(){try{localStorage.setItem(CK,"yes")}catch(e){} ck.style.display="none"; loadPixels();};
-    ck.querySelector(".no").onclick=function(){try{localStorage.setItem(CK,"no")}catch(e){} ck.style.display="none";}; } }
+    var top=window.matchMedia&&matchMedia("(max-width:760px)").matches; if(top) document.body.style.paddingTop=(ck.offsetHeight+12)+"px";  // телефон: плашка сверху, заголовок под ней
+    ck.addEventListener("click",function(x){ if(x.target.tagName==="BUTTON") document.body.style.paddingTop=""; });
+    ck.querySelector(".yes").onclick=function(){try{localStorage.setItem(CK,"yes")}catch(e){} ck.style.display="none"; ev("cky"); loadPixels();};
+    ck.querySelector(".no").onclick=function(){try{localStorage.setItem(CK,"no")}catch(e){} ck.style.display="none"; ev("ckn");}; } }
 
 function lead(){ once("l",function(){ hit("l"); hit("l_"+src); if(cnt) hit("l_c_"+cnt); }); pixLead(); }
 
