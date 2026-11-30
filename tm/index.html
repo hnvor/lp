@@ -16,6 +16,7 @@ html{scroll-behavior:smooth}
 body{margin:0;font:18px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
 .wrap{max-width:980px;margin:0 auto;padding:0 20px}
 header.top{padding:18px 0;font-weight:700;letter-spacing:.2px;color:var(--soft);font-size:16px}
+header.top:has(.wrap:empty){display:none}
 section.hero{padding:28px 20px 44px;display:grid;gap:28px;align-items:center}
 .hero.has-img{grid-template-columns:1.15fr .85fr}
 .hero h1{font-size:clamp(32px,5.4vw,54px);line-height:1.08;margin:0 0 16px;letter-spacing:-.5px}
@@ -66,14 +67,17 @@ details.privacy{margin:14px auto 0;max-width:640px;text-align:left}details.priva
 #cookie{position:fixed;left:12px;right:12px;bottom:12px;max-width:560px;margin:0 auto;background:var(--ink);color:#fff;border-radius:16px;padding:16px 18px;font-size:15px;display:none;gap:12px;align-items:center;z-index:9}
 #cookie button{background:#fff;color:var(--ink);border:0;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer}
 #cookie button.no{background:transparent;color:#fff;border:1px solid #fff6}
-@media (max-width:760px){.hero.has-img{grid-template-columns:1fr}section.hero{padding-top:8px}#lead .box{padding:22px 18px}.sticky{display:block}footer.bottom{padding-bottom:110px}}
+.trust{font-size:15px;line-height:1.4;color:var(--ink);margin:2px 0 14px;text-align:center}.consent-note a{color:inherit}
+.consent-note{font-size:13px;line-height:1.4;color:var(--soft);text-align:center;margin:10px 0 0}
+@media (max-width:760px){.hero.has-img{grid-template-columns:1fr}section.hero{padding-top:8px}#lead .box{padding:22px 18px}.sticky{display:block}footer.bottom{padding-bottom:110px}
+ #cookie{top:8px;bottom:auto;left:8px;right:8px;padding:8px 10px 8px 14px;font-size:14px;border-radius:12px}#cookie button{padding:7px 13px}}/* телефон: плашка сверху, не на кнопке формы (30.11: закрывала кнопку на cit/tm) */
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap"></div></header>
 <main>
 <section class="wrap hero tight"><div><h1>Free shortlist in 48 h: Timișoara flats with a registered lease for your residence permit</h1><p class="sub">Owners who register the lease with ANAF, so IGI can issue your permit. In English. You pay only after you approve a flat.</p></div></section>
-<section id="lead" class="wrap first"><div class="box"><p class="lead-sub">30 seconds · we reply within 24 hours</p><form id="lf"><div class="f"><label for="f_contact">Your WhatsApp, Telegram or e-mail</label><input type="text" name="contact" id="f_contact" required></div><div class="f"><label for="f_arrival">When you arrive</label><select name="arrival" id="f_arrival" required><option value="" disabled selected></option><option>this month</option><option>1–3 months</option><option>later</option></select></div><input class="hp" name="website" tabindex="-1" autocomplete="off"><label class="consent"><input type="checkbox" name="consent" value="yes" required><span>I agree that my data is used only to reply to this request</span></label><button class="btn" type="submit">Get my free shortlist</button><div class="err" id="err">Could not send. Please try again.</div></form><div class="ok" id="ok"><div class="big">✓</div><h2>Thank you!</h2><p>We&#x27;ll reply within 24 hours.</p></div></div></section>
+<section id="lead" class="wrap first"><div class="box"><p class="lead-sub">30 seconds · we reply within 24 hours</p><form id="lf"><div class="f"><label for="f_contact">Your WhatsApp, Telegram or e-mail</label><input type="text" name="contact" id="f_contact" required></div><div class="f"><label for="f_arrival">When you arrive</label><select name="arrival" id="f_arrival" required><option value="" disabled selected>Choose</option><option>this month</option><option>1–3 months</option><option>later</option></select></div><input class="hp" name="website" tabindex="-1" autocomplete="off"><p class="trust">Based in Timișoara. The shortlist is free and you&#x27;re not obliged to anything.</p><button class="btn" type="submit">Get my free shortlist</button><input type="hidden" name="consent" value="yes"><p class="consent-note">By sending, you agree we use your contact only to reply. <a href="#privacy" onclick="document.getElementById(&quot;privacy&quot;).open=true">Privacy policy</a></p><div class="err" id="err">Could not send. Please try again.</div></form><div class="ok" id="ok"><div class="big">✓</div><h2>Thank you!</h2><p>We&#x27;ll reply within 24 hours.</p></div></div></section>
 <section class="wrap"><h2>How it works</h2><div class="steps"><div class="card"><div><h3>Tell us</h3><p>Your contact and arrival date — 30 seconds. Budget and area — in chat.</p></div></div><div class="card"><div><h3>Shortlist in 48 hours</h3><p>Within 48 hours you get a shortlist of flats whose owners agree to a registered lease.</p></div></div><div class="card"><div><h3>Viewing</h3><p>A person in Timișoara views the flat for you — live on video — or with you.</p></div></div><div class="card"><div><h3>Lease and IGI</h3><p>You sign, the lease is registered, and we go with you to IGI.</p></div></div></div></section>
 <section class="wrap"><h2>Price</h2><div class="grid"><div class="card"><div class=ic>🔎</div><div><h3>290 €</h3><p>Flat search, video viewing and lease check.</p></div></div><div class="card"><div class=ic>🧳</div><div><h3>490 € — full arrival</h3><p>Flat, registered lease, IGI appointment and filing, bank account and SIM.</p></div></div><div class="card"><div class=ic>✅</div><div><h3>Pay after you approve</h3><p>You pay only after you approve the flat. No hidden commission in the rent.</p></div></div></div></section>
 <section class="wrap"><h2>Good to know</h2><div class="card list"><ul><li><b>Who it&#x27;s for:</b> students of UPT, UVT and UMFT, people with a job offer in Timișoara, EU citizens moving here.</li><li><b>Languages:</b> English, Ukrainian, Russian; in chat — any language.</li><li><b>Only real rentals:</b> you rent the flat and live in it. We don&#x27;t arrange leases or addresses for people who won&#x27;t live there.</li><li>We are a small team in Timișoara, not a large agency. We can&#x27;t promise IGI&#x27;s decision — we make sure your papers are right.</li></ul></div></section>
@@ -83,7 +87,7 @@ details.privacy{margin:14px auto 0;max-width:640px;text-align:left}details.priva
 <div id="cookie" role="dialog"><span style="flex:1">We use cookies to measure ads. OK?</span><button class="no" type="button">No</button><button class="yes" type="button">Yes</button></div>
 <script>
 (function(){
-var C={"slug": "tm", "title": "Moving to Timișoara? A flat with a registered lease for your residence permit", "counter_ns": "mg-lp", "sources": ["meta", "google", "fb", "ig"], "contents": ["a1", "a2", "a3"], "pixels": {"meta": "1122225097241864", "gtag": "", "tiktok": ""}, "form": {"mode": "form", "endpoint": "https://script.google.com/macros/s/AKfycbw_jhWbh1yV0qmvTXosZ9qsHhQK1MPWbzp5ganbXv2KmNQ6idi6IoTSMDVjgwUOfz-9/exec", "fallback": {}}};
+var C={"slug": "tm", "title": "Moving to Timișoara? A flat with a registered lease for your residence permit", "counter_ns": "mg-lp", "sources": ["meta", "google", "fb", "ig"], "contents": ["a1", "a2", "a3"], "pixels": {"meta": "1122225097241864", "gtag": "", "tiktok": ""}, "price_title": "Price", "form": {"mode": "form", "endpoint": "https://script.google.com/macros/s/AKfycbw_jhWbh1yV0qmvTXosZ9qsHhQK1MPWbzp5ganbXv2KmNQ6idi6IoTSMDVjgwUOfz-9/exec", "fallback": {}}};
 var NS=C.counter_ns||"mg-lp", SLUG=C.slug, API="https://abacus.jasoncameron.dev/hit/"+NS+"/";
 var q=new URLSearchParams(location.search);
 var TEST=q.has("test")||q.has("nomark")||location.protocol==="file:"||/^(localhost|127\.)/.test(location.hostname);
@@ -96,6 +100,13 @@ function once(name,fn){ try{var k="mglp_"+SLUG+"_"+name; if(localStorage.getItem
 // посетитель: раз на браузер в сутки
 (function(){ var k="mglp_"+SLUG+"_v", d=new Date().toISOString().slice(0,10); try{ if(localStorage.getItem(k)===d) return; localStorage.setItem(k,d);}catch(e){} hit("v"); hit("v_"+src); if(cnt) hit("v_c_"+cnt); })();
 
+// события «трафик или страница» (Изобретатель 30.11), раз на браузер: f — тронули форму, cky/ckn — плашка, t20 — 20 с на виду, p — блок цены на экране
+function ev(k){ once(k,function(){ hit(k); if(cnt) hit(k+"_c_"+cnt); }); }
+(function(){ var s=0, t=setInterval(function(){ if(document.visibilityState==="visible" && ++s>=20){ clearInterval(t); ev("t20"); } },1000); })();
+document.addEventListener("focusin",function(x){ if(x.target.closest && x.target.closest("#lf")) ev("f"); });
+if(C.price_title && window.IntersectionObserver){ document.querySelectorAll("section h2").forEach(function(h){
+  if(h.textContent.trim()===C.price_title){ var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ ev("p"); io.disconnect(); } }); io.observe(h.parentNode); } }); }
+
 // пиксели рекламных кабинетов — только после согласия (ЕС)
 var P=C.pixels||{}, hasPix=P.meta||P.gtag||P.tiktok;
 function loadPixels(){
@@ -107,8 +118,10 @@ function pixLead(){ try{ if(window.fbq)fbq("track","Lead"); if(window.gtag)gtag(
 var ck=document.getElementById("cookie"), CK="mglp_cookie";
 if(hasPix){ var v=null; try{v=localStorage.getItem(CK);}catch(e){}
   if(v==="yes") loadPixels(); else if(v!=="no"){ ck.style.display="flex";
-    ck.querySelector(".yes").onclick=function(){try{localStorage.setItem(CK,"yes")}catch(e){} ck.style.display="none"; loadPixels();};
-    ck.querySelector(".no").onclick=function(){try{localStorage.setItem(CK,"no")}catch(e){} ck.style.display="none";}; } }
+    var top=window.matchMedia&&matchMedia("(max-width:760px)").matches; if(top) document.body.style.paddingTop=(ck.offsetHeight+12)+"px";  // телефон: плашка сверху, заголовок под ней
+    ck.addEventListener("click",function(x){ if(x.target.tagName==="BUTTON") document.body.style.paddingTop=""; });
+    ck.querySelector(".yes").onclick=function(){try{localStorage.setItem(CK,"yes")}catch(e){} ck.style.display="none"; ev("cky"); loadPixels();};
+    ck.querySelector(".no").onclick=function(){try{localStorage.setItem(CK,"no")}catch(e){} ck.style.display="none"; ev("ckn");}; } }
 
 function lead(){ once("l",function(){ hit("l"); hit("l_"+src); if(cnt) hit("l_c_"+cnt); }); pixLead(); }
 
